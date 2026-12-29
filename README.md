@@ -1,4 +1,4 @@
-# SmartAccess | Controle de acesso por reconhecimento facial
+# Controle de acesso por reconhecimento facial
 
 Protótipo de TCC em desenvolvimento para a ETEC e a FATEC de Carapicuíba. O sistema reúne cadastro de pessoas, verificação facial e histórico de acessos. A equipe está preparando a apresentação para o primeiro semestre de 2027.
 
