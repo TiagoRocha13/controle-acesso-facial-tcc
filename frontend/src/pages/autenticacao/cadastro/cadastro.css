@@ -1,0 +1,356 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: #8f1713;
+}
+
+.registro-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(80, 10, 8, 0.92), rgba(157, 28, 23, 0.96)),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 34%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.registro-page::before {
+  content: "";
+  position: absolute;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.045);
+  top: -230px;
+  right: -160px;
+}
+
+.registro-page::after {
+  content: "";
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  bottom: -230px;
+  left: -160px;
+}
+
+.registro-card {
+  width: 410px;
+  min-height: 500px;
+  background: #f4f4f4;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  padding: 46px 44px 36px;
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.registro-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.registro-header h1 {
+  font-size: 29px;
+  font-weight: 800;
+  color: #151515;
+  margin-bottom: 8px;
+  letter-spacing: -0.4px;
+}
+
+.registro-header p {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6c6c6c;
+  line-height: 1.45;
+}
+
+.email-info {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.045);
+}
+
+.email-info-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 10px;
+  background: #f1f1f1;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.email-info-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.email-info-text span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.email-info-text strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #222;
+  word-break: break-word;
+}
+
+.input-group {
+  margin-bottom: 22px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.input-box {
+  width: 100%;
+  height: 48px;
+  background: #fff;
+  border: 1px solid #d2d2d2;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-box:focus-within {
+  border-color: #8f1713;
+  box-shadow: 0 0 0 3px rgba(143, 23, 19, 0.08);
+}
+
+.input-error {
+  border-color: #8f1713;
+  box-shadow: 0 0 0 3px rgba(143, 23, 19, 0.1);
+}
+
+.input-icon {
+  color: #777;
+  font-size: 14px;
+  margin-right: 11px;
+}
+
+.input-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+}
+
+.input-box input::placeholder {
+  color: #9a9a9a;
+  font-weight: 500;
+}
+
+.input-box input:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.input-helper {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #777;
+}
+
+.erro-helper {
+  color: #8f1713;
+}
+
+.eye-button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-button:hover {
+  color: #8f1713;
+}
+
+.eye-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.registro-button {
+  width: 100%;
+  height: 50px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #8f1713;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(143, 23, 19, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.registro-button:hover {
+  background: #7e120f;
+  transform: translateY(-1px);
+  box-shadow: 0 13px 26px rgba(143, 23, 19, 0.36);
+}
+
+.registro-button:active {
+  transform: translateY(0);
+}
+
+.registro-button:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+  background: #b9b9b9;
+  color: #fff;
+  transform: none;
+  box-shadow: none;
+}
+
+.voltar-button {
+  width: 100%;
+  margin-top: 18px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.voltar-button:hover {
+  color: #8f1713;
+}
+
+.voltar-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.mensagem {
+  margin-top: 18px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mensagem.erro {
+  color: #8f1713;
+  background: rgba(143, 23, 19, 0.1);
+  border: 1px solid rgba(143, 23, 19, 0.18);
+}
+
+.mensagem.sucesso {
+  color: #0f6b32;
+  background: rgba(15, 107, 50, 0.1);
+  border: 1px solid rgba(15, 107, 50, 0.18);
+}
+
+.logo-cps {
+  position: fixed;
+  left: 40px;
+  bottom: 35px;
+  width: 145px;
+  z-index: 3;
+  opacity: 0.95;
+}
+
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+input:-webkit-autofill {
+  box-shadow: 0 0 0 1000px #fff inset;
+}
+
+@media (max-width: 600px) {
+  .registro-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 38px 28px 32px;
+  }
+
+  .registro-header h1 {
+    font-size: 26px;
+  }
+
+  .email-info {
+    padding: 11px 12px;
+  }
+
+  .logo-cps {
+    width: 112px;
+    left: 22px;
+    bottom: 22px;
+  }
+}
