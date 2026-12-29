@@ -1,0 +1,51 @@
+services:
+  banco:
+    image: postgres:18
+    container_name: leitorfacial_banco
+    restart: always
+    environment:
+      POSTGRES_DB: database_tcc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - leitorfacial_postgres:/var/lib/postgresql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - leitorfacial_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: leitorfacial_backend
+    restart: always
+    depends_on:
+      - banco
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/database_tcc
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./backend:/app
+    networks:
+      - leitorfacial_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: leitorfacial_frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:5173:80"
+    networks:
+      - leitorfacial_network
+
+volumes:
+  leitorfacial_postgres:
+
+networks:
+  leitorfacial_network:
+    driver: bridge
